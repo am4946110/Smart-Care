@@ -1,0 +1,105 @@
+<section class="models-section">
+  <h1 class="section-title">Car Models</h1>
+
+  <!-- LOADING STATE -->
+  <div class="loading-wrapper" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p class="loading-text">Loading cars...</p>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div class="error-wrapper" *ngIf="errorMessage && !isLoading">
+    <div class="error-icon">⚠️</div>
+    <p class="error-msg">{{ errorMessage }}</p>
+    <button class="btn-retry" (click)="fetchCars()">🔄 Retry</button>
+  </div>
+
+  <!-- CARS GRID -->
+  <div class="cars-grid" *ngIf="!isLoading && !errorMessage">
+    <div class="car-card" *ngFor="let car of cars">
+
+      <!-- IMAGE -->
+      <div class="car-img-wrapper">
+
+        <!-- API Image -->
+        <img
+          *ngIf="!hasImgError(car.id)"
+          [src]="car.image"
+          [alt]="car.make + ' ' + car.model"
+          class="car-img"
+          (error)="onImgError(car.id)"
+          loading="lazy"/>
+
+        <!-- Year badge -->
+        <span class="year-badge">{{ car.year }}</span>
+
+        <!-- Color badge -->
+        <span class="color-badge">
+          <span class="color-dot" [style.background]="car.color"></span>
+          {{ car.color }}
+        </span>
+
+      </div>
+
+      <!-- INFO -->
+      <div class="car-info">
+
+        <!-- Header -->
+        <div class="car-header">
+          <h2 class="car-name">{{ car.make }} {{ car.model }}</h2>
+          <span class="car-fuel" [class]="'car-fuel fuel-' + car.fuel_type.toLowerCase()">
+            {{ car.fuel_type }}
+          </span>
+        </div>
+
+        <!-- Description -->
+        <p class="car-desc">{{ car.description }}</p>
+
+        <!-- SPECS -->
+        <div class="car-specs">
+          <div class="spec-item">
+            <span class="spec-icon">⛽</span>
+            <span class="spec-label">{{ car.fuel_type }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon">⚙️</span>
+            <span class="spec-label">{{ car.transmission }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon">🛣️</span>
+            <span class="spec-label">{{ formatMileage(car.mileage) }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon">📅</span>
+            <span class="spec-label">{{ car.year }}</span>
+          </div>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="car-divider"></div>
+
+        <!-- PRICE + BUTTON -->
+        <div class="car-footer">
+          <div class="price-wrapper">
+            <span class="price-label">Price</span>
+            <span class="car-price">{{ formatPrice(car.price) }}</span>
+          </div>
+          <button
+            class="btn-view"
+            [attr.aria-label]="'View details for ' + car.make + ' ' + car.model"
+            [routerLink]="['/car', car.id]">
+            View Details →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-wrapper" *ngIf="!isLoading && !errorMessage && cars.length === 0">
+    <div class="empty-icon">🚗</div>
+    <p class="empty-msg">No cars found.</p>
+  </div>
+
+</section>

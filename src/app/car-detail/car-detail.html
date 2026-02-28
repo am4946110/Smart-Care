@@ -1,0 +1,162 @@
+<section class="detail-section">
+
+  <!-- BACK BUTTON -->
+  <a class="btn-back" routerLink="/models-car">
+    <span class="back-arrow">←</span> Back to Models
+  </a>
+
+  <!-- LOADING -->
+  <div class="loading-wrapper" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p class="loading-text">Loading car details...</p>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-wrapper" *ngIf="errorMessage && !isLoading">
+    <div class="error-icon">⚠️</div>
+    <p class="error-msg">{{ errorMessage }}</p>
+    <a class="btn-back" routerLink="/models-car">← Go Back</a>
+  </div>
+
+  <!-- DETAIL CARD -->
+  <div class="detail-card" *ngIf="car && !isLoading && !errorMessage">
+
+    <!-- ══ LEFT: IMAGE PANEL ══ -->
+    <div class="detail-img-wrapper">
+
+      <!-- API Image -->
+      <img
+        *ngIf="!imgError"
+        [src]="car.image"
+        [alt]="car.make + ' ' + car.model"
+        class="detail-img"
+        (error)="onImgError()"
+        loading="lazy"
+      />
+
+      <!-- Fallback SVG -->
+      <svg
+        *ngIf="imgError"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 120 60"
+        fill="none"
+        class="detail-svg"
+        role="img"
+        [attr.aria-label]="car.make + ' ' + car.model + ' image unavailable'"
+        [attr.title]="car.make + ' ' + car.model">
+        <title>{{ car.make }} {{ car.model }} image unavailable</title>
+        <rect x="10" y="22" width="100" height="26" rx="6" fill="#e94560"/>
+        <polygon points="22,22 34,6 86,6 98,22" fill="#c73652"/>
+        <circle cx="32" cy="48" r="9" fill="#1a1a2e" stroke="#e94560" stroke-width="3"/>
+        <circle cx="88" cy="48" r="9" fill="#1a1a2e" stroke="#e94560" stroke-width="3"/>
+        <rect x="36" y="8" width="20" height="14" rx="3" fill="#16213e"/>
+        <rect x="62" y="8" width="20" height="14" rx="3" fill="#16213e"/>
+      </svg>
+
+      <!-- Year Badge -->
+      <span class="year-badge">{{ car.year }}</span>
+
+      <!-- Color Badge -->
+      <span class="color-badge">
+        <span class="color-dot" [style.background]="car.color"></span>
+        {{ car.color }}
+      </span>
+
+      <!-- Class Badge -->
+      <span class="class-badge">{{ car.vehicle_class }}</span>
+
+    </div>
+
+    <!-- ══ RIGHT: INFO PANEL ══ -->
+    <div class="detail-info">
+
+      <!-- Header -->
+      <div class="detail-header">
+        <div class="detail-title-group">
+          <h1 class="detail-name">{{ car.make }} {{ car.model }}</h1>
+          <p class="detail-year">Model Year: {{ car.year }}</p>
+        </div>
+        <span class="car-fuel" [class]="'car-fuel fuel-' + car.fuel_type.toLowerCase()">
+          {{ car.fuel_type }}
+        </span>
+      </div>
+
+      <!-- Description -->
+      <p class="detail-desc">{{ car.description }}</p>
+
+      <div class="detail-divider"></div>
+
+      <!-- ── PERFORMANCE SPECS ── -->
+      <h3 class="specs-heading">Performance</h3>
+      <div class="specs-grid">
+
+        <div class="spec-card">
+          <span class="spec-card-icon">🔩</span>
+          <span class="spec-card-label">Cylinders</span>
+          <span class="spec-card-value">{{ car.cylinders }}</span>
+        </div>
+
+        <div class="spec-card">
+          <span class="spec-card-icon">🏎️</span>
+          <span class="spec-card-label">Displacement</span>
+          <span class="spec-card-value">{{ car.displacement }}L</span>
+        </div>
+
+        <div class="spec-card">
+          <span class="spec-card-icon">🚗</span>
+          <span class="spec-card-label">Drive</span>
+          <span class="spec-card-value">{{ car.drive }}</span>
+        </div>
+
+        <div class="spec-card">
+          <span class="spec-card-icon">⚙️</span>
+          <span class="spec-card-label">Transmission</span>
+          <span class="spec-card-value">{{ car.transmission }}</span>
+        </div>
+
+      </div>
+
+      <!-- ── EFFICIENCY SPECS ── -->
+      <h3 class="specs-heading">Fuel Efficiency</h3>
+      <div class="specs-grid">
+
+        <div class="spec-card">
+          <span class="spec-card-icon">🏙️</span>
+          <span class="spec-card-label">City MPG</span>
+          <span class="spec-card-value">{{ car.city_mpg }}</span>
+        </div>
+
+        <div class="spec-card">
+          <span class="spec-card-icon">🛣️</span>
+          <span class="spec-card-label">Highway MPG</span>
+          <span class="spec-card-value">{{ car.highway_mpg }}</span>
+        </div>
+
+        <div class="spec-card">
+          <span class="spec-card-icon">⚡</span>
+          <span class="spec-card-label">Combined MPG</span>
+          <span class="spec-card-value">{{ car.combination_mpg }}</span>
+        </div>
+
+        <div class="spec-card">
+          <span class="spec-card-icon">🛣️</span>
+          <span class="spec-card-label">Mileage</span>
+          <span class="spec-card-value">{{ formatMileage(car.mileage) }}</span>
+        </div>
+
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <!-- PRICE + BUY BUTTON -->
+      <div class="detail-footer">
+        <div class="price-wrapper">
+          <span class="price-label">Price</span>
+          <span class="detail-price">{{ formatPrice(car.price) }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>

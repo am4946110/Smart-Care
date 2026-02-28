@@ -1,0 +1,56 @@
+<header>
+  <nav class="navbar">
+    <div class="nav-container">
+
+      <!-- LOGO -->
+      <a class="navbar-brand" routerLink="/">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" fill="none">
+          <rect x="8" y="12" width="48" height="14" rx="4" fill="#e94560"/>
+          <polygon points="14,12 20,2 44,2 50,12" fill="#c73652"/>
+          <circle cx="18" cy="26" r="5" fill="#1a1a2e" stroke="#e94560" stroke-width="2"/>
+          <circle cx="46" cy="26" r="5" fill="#1a1a2e" stroke="#e94560" stroke-width="2"/>
+          <rect x="22" y="4" width="10" height="8" rx="2" fill="#16213e"/>
+          <rect x="34" y="4" width="10" height="8" rx="2" fill="#16213e"/>
+        </svg>
+        <span class="logo-text">
+          C<span class="logo-accent">A</span>r
+        </span>
+      </a>
+
+      <!-- HAMBURGER -->
+      <button
+        class="hamburger"
+        [class.open]="isMenuOpen"
+        [attr.aria-expanded]="isMenuOpen"
+        aria-label="Toggle navigation"
+        (click)="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- NAV LINKS -->
+      <ul class="nav-menu" [class.open]="isMenuOpen">
+        <li>
+          <a class="nav-link"
+             routerLink="/models-car"
+             routerLinkActive="active"
+             (click)="closeMenu()">Car Model</a>
+        </li>
+        <li>
+          <a class="nav-link"
+             routerLink="/cartype"
+             routerLinkActive="active"
+             (click)="closeMenu()">car type</a>
+        </li>
+        <li>
+          <a class="nav-link"
+             routerLink="/link3"
+             routerLinkActive="active"
+             (click)="closeMenu()">Link</a>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+</header>
